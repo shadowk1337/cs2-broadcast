@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<campath>
+  <points>
+    <!-- A gentle rise and backward move based on Banana from Car. -->
+    <p t="2" x="480.5" y="2118.5" z="339.2" fov="90" rx="0" ry="22.4" rz="-125.4"/>
+    <p t="6" x="489.7" y="2131.4" z="342.5" fov="90" rx="0" ry="22.6" rz="-125.4"/>
+    <p t="10" x="498.9" y="2144.4" z="345.9" fov="90" rx="0" ry="22.9" rz="-125.4"/>
+    <p t="14" x="508.1" y="2157.3" z="349.2" fov="90" rx="0" ry="23.1" rz="-125.4"/>
+  </points>
+</campath>

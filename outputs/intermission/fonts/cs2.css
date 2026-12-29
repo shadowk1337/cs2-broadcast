@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "CS2 HUD";
+  src: local("Stratum2 Regular"), local("Stratum2CS-Regular"), local("Stratum 2 Regular"), local("Stratum2");
+  font-weight: 400 599;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CS2 HUD";
+  src: local("Stratum2 Bold"), local("Stratum2CS-Bold"), local("Stratum 2 Bold");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CS2 Noto";
+  src: url("notosans-regular.ttf") format("truetype");
+  font-weight: 400 599;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CS2 Noto";
+  src: url("notosans-bold.ttf") format("truetype");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}

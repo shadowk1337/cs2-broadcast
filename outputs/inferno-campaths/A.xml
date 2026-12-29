@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<campath>
+  <points>
+    <!-- A slow rise and slide centered on the published angle from Pit. -->
+    <p t="2" x="2646.3" y="-256.7" z="373.7" fov="90" rx="0" ry="15.2" rz="142.1"/>
+    <p t="6" x="2656.3" y="-244.7" z="379.0" fov="90" rx="0" ry="15.9" rz="144.8"/>
+    <p t="10" x="2666.3" y="-232.7" z="384.4" fov="90" rx="0" ry="16.5" rz="147.6"/>
+    <p t="14" x="2676.3" y="-220.7" z="389.7" fov="90" rx="0" ry="17.1" rz="150.4"/>
+  </points>
+</campath>

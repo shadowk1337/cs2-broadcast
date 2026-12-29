@@ -1,0 +1,41 @@
+{
+  "matchid": 1,
+  "team1": {
+    "name": "Команда A",
+    "players": {
+      "STEAMID64_A1": "Игрок A1",
+      "STEAMID64_A2": "Игрок A2",
+      "STEAMID64_A3": "Игрок A3",
+      "STEAMID64_A4": "Игрок A4",
+      "STEAMID64_A5": "Игрок A5"
+    }
+  },
+  "team2": {
+    "name": "Команда B",
+    "players": {
+      "STEAMID64_B1": "Игрок B1",
+      "STEAMID64_B2": "Игрок B2",
+      "STEAMID64_B3": "Игрок B3",
+      "STEAMID64_B4": "Игрок B4",
+      "STEAMID64_B5": "Игрок B5"
+    }
+  },
+  "spectators": {
+    "players": {
+      "STEAMID64_OBSERVER": "Наблюдатель"
+    }
+  },
+  "num_maps": 3,
+  "maplist": [
+    "de_mirage",
+    "de_dust2",
+    "de_inferno"
+  ],
+  "players_per_team": 5,
+  "min_players_to_ready": 5,
+  "min_spectators_to_ready": 0,
+  "clinch_series": false,
+  "cvars": {
+    "mp_round_restart_delay": "7"
+  }
+}

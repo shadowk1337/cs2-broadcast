@@ -1,0 +1,15 @@
+{
+  "match": "../outputs/bo3.json",
+  "A": "team1",
+  "B": "team2",
+  "seconds": 10,
+  "beforeKill": 5,
+  "chainGap": 6,
+  "recentKill": 12,
+  "maxSeconds": 16,
+  "minSeconds": 5,
+  "afterEvent": 5,
+  "smokeLead": 7,
+  "playerTransitions": {},
+  "randomExcludedTransitions": []
+}

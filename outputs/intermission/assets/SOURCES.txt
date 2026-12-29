@@ -1,0 +1,5 @@
+Радары и силуэты оружия — игровые материалы Counter-Strike 2, Valve Corporation.
+Радары и значения привязки координат взяты из Awpy Data, релиз 2000955:
+https://github.com/pnxenopoulos/awpy-data/releases/tag/2000955
+Силуэты взяты из архива игровых иконок Juknum/counter-strike-icons, коммит 211ef3e:
+https://github.com/Juknum/counter-strike-icons

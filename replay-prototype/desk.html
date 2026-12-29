@@ -1,0 +1,106 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BO3 • Повторы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16191f;color:#eff2f7;font:14px "Segoe UI",sans-serif}
+header{position:sticky;top:0;padding:14px;background:#20242c;border-bottom:1px solid #404652}
+h1{font-size:17px;font-weight:600;margin:0;display:flex;justify-content:space-between}
+small,#info,#notice{display:block;color:#aeb7c7;font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+#phase{color:#8fdcc7;font-size:13px}#status{margin-top:9px;color:#ffd291}
+main{padding:10px}article{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#232933;padding:12px;border-radius:6px;margin-bottom:8px}
+article div{min-width:0;overflow-wrap:anywhere}button{border:0;border-radius:5px;cursor:pointer;font:bold 13px "Segoe UI";background:#90e5ce;color:#112b26;padding:10px}
+button:disabled{background:#353d49;color:#abb6c3;cursor:default}#stop{width:100%;background:#ffba98;color:#301710;margin-top:10px}
+#empty{text-align:center;color:#afbbca;margin:32px 0}
+header{z-index:2;padding:10px}
+nav,.actions{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+nav button,.actions button:not(.air){background:#303845;color:#d9e2ef;padding:7px;font-weight:500}
+nav button{flex:auto;font-size:12px}
+nav .selected{background:#354e4e;color:#a3f0d8;box-shadow:inset 0 -2px #90e5ce}
+article{display:block;padding:10px}
+.actions{align-items:center}.air{margin-left:auto;padding:8px 12px}
+.actions .star{font-size:17px;line-height:16px;min-width:32px}
+.actions .star.on{color:#ffd291}
+article video{width:100%;max-height:34vh;background:black;display:block;margin-top:8px}
+.shown{color:#90e5ce}
+</style>
+<header><h1>Повторы <span id="phase"></span></h1><div id="status"></div><div id="info"></div><div id="notice"></div><button hidden id="stop">Вернуться к игре · F9</button></header>
+<main><div id="empty">Ждём первый момент</div><section></section></main>
+<script>
+const $=s=>document.querySelector(s),key='DESK_TOKEN',cards=new Map();
+let busy=false,tab=0,latest,preview,warning='',expires=0;
+const tabs=['Раунд','История','★ Избранное'];
+const nav=document.createElement('nav');$('header').append(nav);
+function closePreview(){
+ if(!preview)return;
+ preview.pause();preview.removeAttribute('src');preview.load();preview.remove();preview=null;
+}
+tabs.forEach((label,i)=>{
+ const b=document.createElement('button');b.textContent=label;
+ b.onclick=()=>{tab=i;closePreview();if(latest)render(latest);window.scrollTo(0,0)};
+ nav.append(b);
+});
+function warn(text){warning=text;expires=Date.now()+3500;$('#notice').textContent=text}
+function showPreview(c,id){
+ const same=preview?.parentNode===c;closePreview();if(same)return;
+ const v=document.createElement('video');preview=v;
+ v.muted=v.defaultMuted=true;v.playsInline=true;v.disablePictureInPicture=true;
+ v.title='Без звука · нажми для паузы';
+ v.onclick=()=>v.paused?v.play():v.pause();
+ v.onerror=()=>{if(v===preview)warn('Не удалось открыть видео в панели')};
+ v.src='/preview/'+encodeURIComponent(id);c.append(v);
+ v.play().catch(()=>{if(preview===v)warn('Нажми на видео для запуска')});
+}
+async function send(id,action='play'){
+ if(busy)return;
+ busy=true;
+ if(action==='play')closePreview();
+ try{const r=await fetch('/'+action+'/'+encodeURIComponent(id),{method:'POST',headers:{'X-Replay':key}});if(!r.ok)warn('Команда отклонена. Проверь клип и состояние OBS.')}
+ catch{warn('Нет связи с контроллером')}
+ finally{busy=false}
+}
+$('#stop').onclick=()=>send('stop');
+async function poll(){
+ try{
+ const r=await fetch('/state',{cache:'no-store'}),s=await r.json();
+ if(!key.startsWith(s.sessionId)){location.reload();return}
+ latest=s;render(s);
+ }catch{$('#status').textContent='Ожидание контроллера…';for(const c of cards.values())c.querySelector('.air').disabled=true}
+ setTimeout(poll,400);
+}
+function render(s){
+ $('#status').textContent=({ready:'●  Автосохранение включено',playing:'▶  Идёт повтор',switching:'Переключение сцены…',offline:'Подключи BO3-Replay.lua в Tools → Scripts',scene:'Перейди на Scene',off:'Нажми Start Replay Buffer'})[s.obs];
+ $('#info').textContent=s.info;$('#notice').textContent=Date.now()<expires?warning:s.notice;
+ $('#phase').textContent=s.phase==='freezetime'?'Фризтайм · '+s.left+' с':s.phase;
+ const history=s.items.filter(x=>x.map===s.map);
+ const lists=[history.filter(x=>x.roundKey===s.roundKey),history.filter(x=>x.state==='ready'),s.items.filter(x=>x.favorite)];
+ const list=lists[tab];
+ tabs.forEach((label,i)=>{const b=nav.children[i];b.classList.toggle('selected',tab===i);b.textContent=label+' '+lists[i].length});
+ $('#stop').hidden=s.obs!=='playing';$('#empty').hidden=!!list.length;
+ $('#empty').textContent=['Ждём момент в этом раунде','На этой карте пока нет готовых повторов','Нажми ☆ у повтора, чтобы сохранить его на всю серию'][tab];
+ const ids=new Set(list.map(x=>x.id));
+ for(const [id,c] of cards)if(!ids.has(id)){if(preview?.parentNode===c)closePreview();c.remove();cards.delete(id)}
+ for(const x of [...list].reverse()){
+ let c=cards.get(x.id);
+ if(!c){
+ c=document.createElement('article');c.innerHTML='<div><b></b><small></small><small></small></div><div class="actions"><button class="star"></button><button class="preview">Предпросмотр</button><button class="air"></button></div>';
+ cards.set(x.id,c);$('section').prepend(c);
+ c.querySelector('.air').onclick=()=>send(x.id);
+ c.querySelector('.star').onclick=()=>send(x.id,'star');
+ c.querySelector('.preview').onclick=()=>showPreview(c,x.id);
+ }
+ c.querySelector('b').textContent=x.player+' · '+x.team;
+ const kind=x.reason.startsWith('clutch')?x.reason.replace('clutch','Клатч'):x.count>1?x.count+' убийств':x.reason==='manual'?'Вручную':'Фраг';
+ c.querySelector('small').textContent=kind+(x.smoke?' · через дым':'')+(x.seconds?' · '+x.seconds+' с':'');
+ const sub=c.querySelector('small:last-child');
+ sub.textContent=[x.map.replace(/^de_/,''),x.warmup?'Разминка':'Раунд '+(Number(x.round)+1),new Date(x.event).toLocaleTimeString('ru-RU'),x.shown?'✓ Показано':''].filter(Boolean).join(' · ');
+ sub.classList.toggle('shown',!!x.shown);
+ const star=c.querySelector('.star');star.textContent=x.favorite?'★':'☆';star.classList.toggle('on',!!x.favorite);
+ star.title=x.favorite?'Убрать из избранного':'В избранное';star.disabled=x.state!=='ready'||busy;
+ const previewButton=c.querySelector('.preview');previewButton.disabled=x.state!=='ready';
+ previewButton.textContent=preview?.parentNode===c?'Закрыть':'Предпросмотр';
+ const b=c.querySelector('.air');
+ b.disabled=busy||s.obs!=='ready'||x.state!=='ready';
+ b.textContent=({ready:'В эфир',buffering:'Захват',processing:'Сборка',error:'Ошибка',missed:'Пропуск'})[x.state];
+ }
+}
+poll();
+</script></html>

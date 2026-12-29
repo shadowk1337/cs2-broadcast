@@ -1,0 +1,4 @@
+<span class="player-avatar" aria-hidden="true">
+	<span>{{ initials }}</span>
+	<img v-if="photo && !failed" :src="photo" alt="" @error="failed = true">
+</span>

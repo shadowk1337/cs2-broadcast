@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<campath>
+  <points>
+    <!-- A slow lateral move centered on the published B overhead angle. -->
+    <p t="2" x="836.5" y="2663.6" z="564.4" fov="90" rx="0" ry="48.2" rz="164.1"/>
+    <p t="6" x="836.5" y="2640.9" z="566.4" fov="90" rx="0" ry="48.0" rz="160.9"/>
+    <p t="10" x="836.5" y="2618.3" z="568.4" fov="90" rx="0" ry="47.7" rz="157.6"/>
+    <p t="14" x="836.5" y="2595.6" z="570.4" fov="90" rx="0" ry="47.4" rz="154.5"/>
+  </points>
+</campath>

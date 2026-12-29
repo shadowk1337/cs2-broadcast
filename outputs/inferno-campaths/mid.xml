@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<campath>
+  <points>
+    <!-- A gradual forward move based on Mid from Long. -->
+    <p t="2" x="1500.4" y="1318.6" z="365.2" fov="90" rx="0" ry="18.2" rz="-104.7"/>
+    <p t="6" x="1493.4" y="1291.8" z="364.0" fov="90" rx="0" ry="18.8" rz="-104.7"/>
+    <p t="10" x="1486.4" y="1265.0" z="362.2" fov="90" rx="0" ry="19.5" rz="-104.7"/>
+    <p t="14" x="1479.4" y="1238.2" z="360.5" fov="90" rx="0" ry="20.2" rz="-104.7"/>
+  </points>
+</campath>

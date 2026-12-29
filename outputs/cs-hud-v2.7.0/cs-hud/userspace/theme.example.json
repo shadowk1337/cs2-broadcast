@@ -1,0 +1,20 @@
+{
+  "parent": "steam-avatars",
+  "options": {
+    "series.maps.1.name": {
+      "value": "de_mirage"
+    },
+    "series.maps.2.name": {
+      "value": "de_dust2"
+    },
+    "series.maps.3.name": {
+      "value": "de_inferno"
+    },
+    "series.name.center": {
+      "value": "BO3"
+    },
+    "css.base-scale-factor": {
+      "value": "0.78vh"
+    }
+  }
+}

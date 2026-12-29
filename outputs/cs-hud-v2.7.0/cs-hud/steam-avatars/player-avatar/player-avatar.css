@@ -1,0 +1,24 @@
+.player-avatar {
+	position: relative;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: var(--steam-avatar-size, 1.65rem);
+	aspect-ratio: 1;
+	border: 1px solid #ffffff35;
+	border-radius: 0.3rem;
+	overflow: hidden;
+	background: #24292f;
+	color: #eee;
+	font-size: var(--steam-avatar-initials, 0.8rem);
+	line-height: 1;
+}
+
+.player-avatar img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	background: #24292f;
+}

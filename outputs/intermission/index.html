@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перерыв между картами</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="match.js"></script>
+  <script defer src="map-stats.js"></script>
+  <script defer src="scene.js"></script>
+</head>
+<body>
+  <main id="stage">
+    <div id="landscape" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="broadcast">
+      <div>
+        <div class="event" id="event"></div>
+        <div class="phase">Перерыв между картами</div>
+      </div>
+      <div class="series">
+        <span class="overline">Счёт серии / BO3</span>
+        <div class="series-line"><span id="team-one"></span><strong id="series-score"></strong><span id="team-two"></span></div>
+      </div>
+    </header>
+    <div class="content">
+      <section class="analysis">
+        <div class="analysis-head">
+          <div class="overline" id="previous"></div>
+          <div class="steps" id="steps" aria-hidden="true"></div>
+        </div>
+        <div id="slides"></div>
+      </section>
+      <section class="next">
+        <div class="overline" id="next-caption"></div>
+        <h1 id="next-map"></h1>
+      </section>
+    </div>
+    <footer class="footer">
+      <span id="previous-score"></span>
+      <span id="shot-label"></span>
+    </footer>
+  </main>
+</body>
+</html>

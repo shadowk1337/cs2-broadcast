@@ -1,0 +1,12 @@
+{
+  "name":"cs2-broadcast",
+  "private":true,
+  "engines":{"node":">=22.15"},
+  "scripts":{
+    "test":"node replay-prototype/test-window.cjs && node replay-prototype/test-match.cjs && node replay-prototype/test-desk.cjs",
+    "test:board":"node work/test-live-board.cjs && node work/test-live-board.cjs --all-maps",
+    "preview":"node outputs/live-hud/server.cjs",
+    "setup":"node setup.cjs",
+    "replays":"node replay-prototype/replay.cjs"
+  }
+}

@@ -1,0 +1,14 @@
+.name {
+	gap: 0.45rem;
+}
+
+.name.--right {
+	flex-direction: row-reverse;
+	justify-content: flex-start;
+}
+
+.player-label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

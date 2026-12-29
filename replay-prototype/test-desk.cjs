@@ -1,0 +1,64 @@
+require('./obs-transition.cjs').chooseStinger=async()=> 'Test transition';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const folder=fs.mkdtempSync(path.join(os.tmpdir(),'bo3-desk-'));
+const desk=require('./desk.cjs')(folder,require('./replays.json'),0);
+async function test(){
+ await desk.listen();
+ const base='http://127.0.0.1:'+desk.server.address().port;
+ const token=(await (await fetch(base)).text()).match(/key='([a-f0-9-]+)'/)[1];
+ const command=()=>fs.readFileSync(path.join(folder,'desk.txt'),'utf8');
+ const now=Date.now();
+ const obs=s=>fs.writeFileSync(path.join(folder,'obs-status.txt'),Math.floor(Date.now()/1000)+' '+s);
+ obs('ready');
+ const h=[];
+ function add(time,id,k,phase='live',round=1){
+  const receivedAt=now+time;
+  h.push({receivedAt,routing:{player:id,team:id==='123'?'A':'B',matchid:10,round,map:'de_mirage'},
+    gsi:{map:{name:'de_mirage',phase:'live',round},round:{phase},player:{steamid:id,team:'T',state:{round_kills:k}}}});
+  desk.observe(h,receivedAt,'test');desk.tick(receivedAt);
+ }
+ add(0,'123',0);add(1000,'123',1);add(1700,'123',2);
+ add(2000,'456',0);add(2600,'456',1);
+ assert.equal(command(),'');
+ desk.tick(now+7800);
+ assert.match(command(),/\nsave\n/);
+ const batch=desk.claim(now+5000);
+ assert.equal(batch.length,2);assert.equal(batch[0].item.count,2);
+ assert.equal(desk.claim(now+5100).length,0);
+ const file=path.join(folder,'Live_B_123.mp4');
+ fs.writeFileSync(file,'test');
+ desk.publish(batch[1].item,file,6);
+ add(6000,'456',0,'freezetime',2);
+ const url=base+'/play/'+encodeURIComponent(batch[1].item.id);
+ const send=(key)=>fetch(url,{method:'POST',headers:{Origin:base,'X-Replay':key}});
+ assert.equal((await send('bad')).status,403);
+ assert.equal((await send(token)).status,200);
+ assert.match(command(),/\nplay\n/);
+ obs('playing');add(6500,'456',1,'freezetime',2);
+ assert.equal(desk.items.size,2);
+ obs('ready');add(7000,'456',0,'live',2);
+ const state=()=>fetch(base+'/state').then(r=>r.json());
+ const before=await state();
+ assert.equal(before.roundKey,'2');
+ const clip=before.items.find(x=>x.state==='ready');
+ assert.equal(clip.roundKey,'1');assert.equal(clip.shown,true);
+ const preview=await fetch(url.replace('/play/','/preview/'),{headers:{Range:'bytes=0-1'}});
+ assert.equal(preview.status,206);assert.equal(await preview.text(),'te');
+ const pin=()=>fetch(url.replace('/play/','/star/'),{method:'POST',headers:{Origin:base,'X-Replay':token}});
+ assert.equal((await pin()).status,200);
+ const restart=require('./desk.cjs')(folder,require('./replays.json'),0);
+ restart.observe(h,now+7000,'test');
+ assert.equal(restart.items.get(clip.id).favorite,true);
+ desk.tick(now+8000);
+ await new Promise(resolve=>setTimeout(resolve,1050));
+ assert.equal((await send(token)).status,200);
+ const row=structuredClone(h.at(-1));row.routing.map=row.gsi.map.name='de_dust2';
+ desk.observe([row],row.receivedAt,'test');
+ assert.equal((await state()).items.length,1);
+ assert.equal((await state()).items[0].map,'de_mirage');
+ row.routing.matchid=11;desk.observe([row],row.receivedAt,'test');
+ assert.equal((await state()).items.length,0);
+ assert.equal((await send(token)).status,409);
+ console.log('PASS: capture, freeze, history, playback confirmation, range, favorite, restart, map and series isolation');
+}
+test().finally(()=>desk.server.close());

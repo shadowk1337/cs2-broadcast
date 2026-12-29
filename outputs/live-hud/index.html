@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS2 · HUD трансляции</title>
+  <link rel="stylesheet" href="/shared/fonts/cs2.css">
+  <link rel="stylesheet" href="/hud.css">
+  <script defer src="/shared/assets/radars.js"></script>
+  <script defer src="/preview.js"></script>
+  <script defer src="/hud.js"></script>
+</head>
+<body>
+  <main id="stage" hidden>
+    <div class="preview-art"></div>
+    <header class="top">
+      <div class="scoreboard glass">
+        <div class="team-score" id="score-left"></div>
+        <div class="clock-block"><strong id="clock"></strong><span id="phase"></span></div>
+        <div class="team-score" id="score-right"></div>
+      </div>
+      <div class="maps glass" id="maps"></div>
+      <div class="buy-economy glass" id="buy-economy" hidden></div>
+    </header>
+    <aside class="radar-panel glass" id="radar-panel" hidden>
+      <div class="radar"><img id="radar-image" alt=""><div id="radar-points"></div></div>
+      <span class="radar-floor" id="radar-floor" hidden></span>
+    </aside>
+    <div class="bottom">
+      <section class="roster glass" id="roster-left"></section>
+      <section class="focus glass" id="focus" hidden></section>
+      <section class="roster glass" id="roster-right"></section>
+    </div>
+  </main>
+</body>
+</html>

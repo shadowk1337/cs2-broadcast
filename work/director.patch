@@ -1,0 +1,37 @@
+diff --git a/gui/gsi_server.go b/gui/gsi_server.go
+index 9a488c6..2916c37 100644
+--- a/gui/gsi_server.go
++++ b/gui/gsi_server.go
+@@ -13,0 +14 @@ type GSIServer struct {
++	updatedAt           time.Time
+@@ -46,0 +48 @@ func (s *GSIServer) HandleGameState(w http.ResponseWriter, r *http.Request) {
++	s.updatedAt = time.Now()
+@@ -77,0 +80,4 @@ func (s *GSIServer) GetCurrentGameState() map[string]interface{} {
++	if time.Since(s.updatedAt) > 3*time.Second {
++		return nil
++	}
++
+@@ -90,0 +97,3 @@ func (s *GSIServer) SpectatedSteamID() string {
++	if time.Since(s.updatedAt) > 3*time.Second {
++		return ""
++	}
+@@ -136 +145 @@ func (s *GSIServer) Start() error {
+-		Addr:    ":" + s.port,
++		Addr:    "127.0.0.1:" + s.port,
+diff --git a/gui/spectator_controller.go b/gui/spectator_controller.go
+index bab3454..6f5da2d 100644
+--- a/gui/spectator_controller.go
++++ b/gui/spectator_controller.go
+@@ -181,0 +182,4 @@ func (sc *SpectatorController) SwitchToPlayer(steamID string) bool {
++		if !cs2InForeground() {
++			LogVerbose("[CONTROLLER] Camera input skipped: CS2 is not in the foreground")
++			return false
++		}
+@@ -221,0 +226,3 @@ func (sc *SpectatorController) EnableXRay() {
++	if !cs2InForeground() {
++		return
++	}
+@@ -228,0 +236,3 @@ func (sc *SpectatorController) CycleCameraMode() {
++	if !cs2InForeground() {
++		return
++	}
