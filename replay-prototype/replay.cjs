@@ -115,7 +115,7 @@ async function watch(fetchMatch=readMatch){
   refresh();
   const get=async()=> (await fetch('http://127.0.0.1:3212/state',{signal:AbortSignal.timeout(800)})).json();
   try{await get()}catch{
-    const gsi=path.join(process.env.CS2_GAME_DIR||'', 'csgo/cfg/gamestate_integration_cast_hud.cfg');
+    const gsi=path.join(process.env.CS2_GAME_DIR||cfg.gameDir||'', 'csgo/cfg/gamestate_integration_cast_hud.cfg');
     if(!fs.existsSync(gsi))throw Error('Missing GSI config');
     const child=spawn(process.execPath,[path.resolve(__dirname,'../outputs/live-hud/server.cjs'),gsi,path.resolve(__dirname,cfg.match)],{stdio:'inherit',windowsHide:true});
     process.on('exit',()=>child.kill());

@@ -50,6 +50,7 @@ function showPreview(c,id){
  v.play().catch(()=>{if(preview===v)warn('Нажми на видео для запуска')});
 }
 async function send(id,action='play'){
+ if(location.protocol==="file:"){if(action==="star"){const x=latest.items.find(i=>i.id===id);x.favorite=!x.favorite;render(latest)}return}
  if(busy)return;
  busy=true;
  if(action==='play')closePreview();
@@ -67,7 +68,7 @@ async function poll(){
  setTimeout(poll,400);
 }
 function render(s){
- $('#status').textContent=({ready:'●  Автосохранение включено',playing:'▶  Идёт повтор',switching:'Переключение сцены…',offline:'Подключи BO3-Replay.lua в Tools → Scripts',scene:'Перейди на Scene',off:'Нажми Start Replay Buffer'})[s.obs];
+ $('#status').textContent=location.protocol==='file:'?'Демо · без подключения к OBS':({ready:'●  Автосохранение включено',playing:'▶  Идёт повтор',switching:'Переключение сцены…',offline:'Подключи BO3-Replay.lua в Tools → Scripts',scene:'Перейди на Scene',off:'Нажми Start Replay Buffer'})[s.obs];
  $('#info').textContent=s.info;$('#notice').textContent=Date.now()<expires?warning:s.notice;
  $('#phase').textContent=s.phase==='freezetime'?'Фризтайм · '+s.left+' с':s.phase;
  const history=s.items.filter(x=>x.map===s.map);
@@ -95,12 +96,15 @@ function render(s){
  sub.classList.toggle('shown',!!x.shown);
  const star=c.querySelector('.star');star.textContent=x.favorite?'★':'☆';star.classList.toggle('on',!!x.favorite);
  star.title=x.favorite?'Убрать из избранного':'В избранное';star.disabled=x.state!=='ready'||busy;
- const previewButton=c.querySelector('.preview');previewButton.disabled=x.state!=='ready';
+ const previewButton=c.querySelector('.preview');previewButton.disabled=location.protocol==="file:"||x.state!=='ready';
  previewButton.textContent=preview?.parentNode===c?'Закрыть':'Предпросмотр';
  const b=c.querySelector('.air');
  b.disabled=busy||s.obs!=='ready'||x.state!=='ready';
  b.textContent=({ready:'В эфир',buffering:'Захват',processing:'Сборка',error:'Ошибка',missed:'Пропуск'})[x.state];
  }
 }
-poll();
+if(location.protocol==="file:"){
+ const demo={map:"de_inferno",roundKey:"14",obs:"offline",info:"Демо · OBS отключён",phase:"freezetime",left:18,items:["mira","kobalt","noir"].map((player,i)=>({player,id:String(i),team:i?"B":"A",round:14-i,roundKey:String(14-i),map:"de_inferno",reason:i?"kill":"clutch 1v2",favorite:i===1,shown:i===2,seconds:10-i,state:"ready",event:Date.now()-i*90000}))};
+ latest=demo;render(demo);document.querySelector("#status").textContent="Демо · без подключения к OBS";
+}else poll();
 </script></html>

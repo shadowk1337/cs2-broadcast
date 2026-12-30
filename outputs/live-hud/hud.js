@@ -3,7 +3,7 @@
 const byId = id => document.getElementById(id);
 const stage = byId("stage");
 const previewMode = new URLSearchParams(location.search).get("preview");
-const preview = previewMode !== null;
+const preview = previewMode !== null || location.protocol === "file:";
 const sideNames = { CT: "Спецназ", T: "Террористы" };
 const phaseNames = { live: "Раунд", freezetime: "Закупка", warmup: "Разминка", halftime: "Смена сторон", paused: "Пауза", timeout_ct: "Тайм-аут CT", timeout_t: "Тайм-аут T", defuse: "Обезвреживание", bomb: "Бомба установлена", over: "Раунд завершён", gameover: "Карта завершена" };
 const mapName = map => String(map ?? "").replace(/^de_/, "").replaceAll("_", " ").replace(/\b[a-z]/g, letter => letter.toUpperCase());
@@ -43,6 +43,7 @@ function weaponName(item) {
 function weaponIcon(item, className = "weapon-icon") {
   const image = node("img", className);
   const key = weaponName(item);
+  if(preview)return node("span","demo-icon",({smokegrenade:"S",flashbang:"F",usp_silencer:"USP",m4a1_silencer:"M4A1"})[key]||key.toUpperCase());
   image.alt = "";
   if (key) {
     image.src = `/shared/assets/weapons/${key}.svg`;
@@ -156,6 +157,7 @@ function renderRoster(team, id, selected, avatars) {
     const helmet = player.state?.helmet === true;
     const armorBadge = identity.lastElementChild;
     armorBadge.hidden = !(armor > 0) || num(hp(player)) === 0;
+    if(preview)armorBadge.hidden=true;
     if (!armorBadge.hidden) {
       update(armorBadge, [armor, helmet], () => {
         const icon = node("img");
@@ -280,7 +282,7 @@ function render(state) {
     return series ? [title, node("span", "series-map", series)] : [title];
   });
   renderFocus(selected, gsi.player, avatars);
-  renderRadar(gsi.map.name, players, selected?.id, gsi.bomb);
+  if(!preview)renderRadar(gsi.map.name, players, selected?.id, gsi.bomb);
   renderClock(state);
 }
 
@@ -335,5 +337,5 @@ if (preview) {
   }
   stage.classList.add("preview");
   render(previewState);
-  if (previewMode === "roster" || previewMode === "buy") void previewWithRoster();
+  if (location.protocol!=="file:" && (previewMode === "roster" || previewMode === "buy")) void previewWithRoster();
 } else poll();

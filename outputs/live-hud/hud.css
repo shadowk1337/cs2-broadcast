@@ -13,7 +13,7 @@ body { margin: 0; overflow: hidden; color: var(--paper); }
 [hidden] { display: none !important; }
 #stage { width: 1920px; height: 1080px; position: absolute; transform-origin: top left; isolation: isolate; }
 .preview-art { display: none; }
-.preview .preview-art { display: block; position: absolute; inset: 0; z-index: -1; background: url("/preview-inferno.jpg") center / cover; }
+.preview .preview-art { display: block; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 60% 48%, #455758, transparent 65%),linear-gradient(125deg,#151b23,#2c343e); }
 .glass {
   background: #17191dc7;
   border: 1px solid var(--line);
@@ -88,3 +88,5 @@ body { margin: 0; overflow: hidden; color: var(--paper); }
 .focus .weapon-icon { flex: 0 0 46px; width: 46px; height: 19px; object-fit: contain; opacity: .9; }
 .focus-health, .focus-ammo { flex: none; color: var(--muted); font-size: 13px; white-space: nowrap; }
 .focus-ammo { padding-left: 10px; border-left: 1px solid var(--line); }
+
+.demo-icon{font:600 14px sans-serif;letter-spacing:.03em;color:#d9e3ee;white-space:nowrap}

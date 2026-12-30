@@ -78,7 +78,7 @@ http.createServer((req, res) => {
     const body = JSON.stringify({ ...state, avatars: Object.fromEntries(avatars) });
     return res.writeHead(200, { "Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8" }).end(body);
   }
-  const requested = pathname === "/" ? "/index.html" : pathname;
+  const requested = pathname === "/" ? "/index.html" : pathname.replace(/^\/intermission\//, "/shared/");
   const file = local.has(requested) ? path.join(__dirname, requested.slice(1))
     : shared.test(requested) ? path.join(__dirname, "..", "intermission", requested.slice("/shared/".length)) : null;
   if (!file) return res.writeHead(404).end();

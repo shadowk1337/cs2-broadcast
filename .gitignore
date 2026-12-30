@@ -38,3 +38,5 @@ outputs/intermission/bo3-overlay.js
 outputs/intermission/media/
 work/live-board-test-*/
 replay-prototype/replays.local.json
+
+/local/
